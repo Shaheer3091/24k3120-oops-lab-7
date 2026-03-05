@@ -1,0 +1,62 @@
+class BankAccount {
+
+    String accNum;
+    String holderName;
+    private double balance;
+
+    void deposit(double amt) {
+        balance = balance + amt;
+        System.out.println("Deposit: " + amt);
+    }
+
+    void withdraw(double amt) {
+        if (amt <= balance) {
+            balance = balance - amt;
+            System.out.println("Withdraw: " + amt);
+        } else {
+            System.out.println("Not enough balance");
+        }
+    }
+
+    void setBalance(double bal) {
+        balance = bal;
+    }
+
+    double getBalance() {
+        return balance;
+    }
+}
+
+class SavingsAccount extends BankAccount {
+
+    double interestRate;
+
+    void calculateInterest() {
+        double interest = getBalance() * interestRate / 100;
+        deposit(interest);
+        System.out.println("Interest added: " + interest);
+    }
+}
+
+public class MainBank {
+
+    public static void main(String[] args) {
+
+        SavingsAccount acc = new SavingsAccount();
+
+        acc.accNum = "PK101";
+        acc.holderName = "Ali";
+        acc.setBalance(5000);
+        acc.interestRate = 4.5;
+
+        acc.deposit(2000);
+        acc.withdraw(1000);
+        acc.calculateInterest();
+
+        System.out.println("\nAccount Details");
+        System.out.println("Account No: " + acc.accNum);
+        System.out.println("Holder Name: " + acc.holderName);
+        System.out.println("Balance: " + acc.getBalance());
+        System.out.println("Interest Rate: " + acc.interestRate + "%");
+    }
+}

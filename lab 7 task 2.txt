@@ -1,0 +1,108 @@
+class Course {
+
+    protected String courseCode;
+    protected String courseName;
+    protected int courseCredits;
+
+    void setCourseCode(String code) {
+        courseCode = code;
+    }
+
+    void setCourseName(String name) {
+        courseName = name;
+    }
+
+    void setCourseCredits(int credits) {
+        courseCredits = credits;
+    }
+}
+
+class UndergraduateCourse extends Course {
+
+    protected String deptName;
+    protected int level;
+
+    void setDepartmentName(String dept) {
+        deptName = dept;
+    }
+
+    void setLevel(int lvl) {
+        level = lvl;
+    }
+}
+
+class Registration extends UndergraduateCourse {
+
+    private Course course;
+    private int numStudents;
+    private int maxStudents;
+    private boolean isClosed;
+
+    void setCourse(Course c) {
+        course = c;
+    }
+
+    void setNumStudents(int num) {
+        numStudents = num;
+    }
+
+    void setMaxStudents(int max) {
+        maxStudents = max;
+    }
+
+    void setIsClosed(boolean closed) {
+        isClosed = closed;
+    }
+
+    void registerStudent() {
+        if (!isClosed && numStudents < maxStudents) {
+            numStudents++;
+            System.out.println("Student registered");
+        } else {
+            System.out.println("Registration closed or full");
+        }
+    }
+
+    int getNumStudents() {
+        return numStudents;
+    }
+
+    boolean getIsClosed() {
+        return isClosed;
+    }
+}
+
+public class UniversitySystem {
+
+    public static void main(String[] args) {
+
+        UndergraduateCourse ug = new UndergraduateCourse();
+        ug.setCourseCode("CS101");
+        ug.setCourseName("Intro to Programming");
+        ug.setCourseCredits(3);
+        ug.setDepartmentName("Computer Science");
+        ug.setLevel(1);
+
+        Registration reg = new Registration();
+        reg.setCourse(ug);
+        reg.setNumStudents(0);
+        reg.setMaxStudents(3);
+        reg.setIsClosed(false);
+
+        reg.registerStudent();
+        reg.registerStudent();
+        reg.registerStudent();
+        reg.registerStudent();
+
+        System.out.println("\nCourse Details");
+        System.out.println("Course Code: " + ug.courseCode);
+        System.out.println("Course Name: " + ug.courseName);
+        System.out.println("Credits: " + ug.courseCredits);
+        System.out.println("Department: " + ug.deptName);
+        System.out.println("Students Registered: " + reg.getNumStudents());
+
+        if (reg.getIsClosed()) {
+            System.out.println("Course is closed for registration");
+        }
+    }
+}

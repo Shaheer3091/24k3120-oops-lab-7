@@ -1,0 +1,58 @@
+class Books {
+
+    protected int bookID;
+    protected String bookName;
+    protected String author;
+    protected String ISBN;
+    protected double price;
+
+    Books(int id, String name, String auth, String isbn, double pr) {
+        bookID = id;
+        bookName = name;
+        author = auth;
+        ISBN = isbn;
+        price = pr;
+    }
+
+    void display() {
+        System.out.println("Book ID: " + bookID);
+        System.out.println("Book Name: " + bookName);
+        System.out.println("Author: " + author);
+        System.out.println("ISBN: " + ISBN);
+        System.out.println("Price: " + price);
+        System.out.println();
+    }
+}
+
+class Category1 extends Books {
+
+    protected String category;
+
+    Category1(int id, String name, String auth, String isbn, double pr, String cat) {
+        super(id, name, auth, isbn, pr);
+        category = cat;
+    }
+
+    void displayCategory() {
+        System.out.println("Category: " + category);
+        display();
+    }
+}
+
+public class LibrarySystem {
+
+    public static void main(String[] args) {
+
+        Category1 book1 = new Category1(101, "Java Basics", "John Doe", "ISBN001", 450.0, "Java");
+        Category1 book2 = new Category1(102, "C Programming", "Jane Smith", "ISBN002", 350.0, "C");
+        Category1 book3 = new Category1(103, "C++ Advanced", "Mark Lee", "ISBN003", 500.0, "C++");
+
+        book1.displayCategory();
+        book2.displayCategory();
+        book3.displayCategory();
+
+        Books parentRef = book1;
+        System.out.println("Upcasting Example:");
+        parentRef.display();
+    }
+}

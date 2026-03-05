@@ -1,0 +1,102 @@
+class Vehicle {
+
+    private int speed;
+    private String colour;
+    private int wheels;
+
+    Vehicle() {
+        speed = 0;
+        colour = "Unknown";
+        wheels = 0;
+    }
+
+    Vehicle(int spd, String col, int whl) {
+        speed = spd;
+        colour = col;
+        wheels = whl;
+    }
+
+    void setSpeed(int spd) {
+        speed = spd;
+    }
+
+    void setColour(String col) {
+        colour = col;
+    }
+
+    void setWheels(int whl) {
+        wheels = whl;
+    }
+
+    int getSpeed() {
+        return speed;
+    }
+
+    String getColour() {
+        return colour;
+    }
+
+    int getWheels() {
+        return wheels;
+    }
+}
+
+class MotorVehicle extends Vehicle {
+
+    private String licensePlate;
+
+    MotorVehicle() {
+        super();
+        licensePlate = "Unknown";
+    }
+
+    void setLicensePlate(String plate) {
+        licensePlate = plate;
+    }
+
+    String getLicensePlate() {
+        return licensePlate;
+    }
+}
+
+class Car extends MotorVehicle {
+
+    private int noOfDoors;
+
+    Car() {
+        super();
+        noOfDoors = 0;
+    }
+
+    void setNoOfDoors(int doors) {
+        noOfDoors = doors;
+    }
+
+    int getNoOfDoors() {
+        return noOfDoors;
+    }
+
+    void display() {
+        System.out.println("Car Details:");
+        System.out.println("Speed: " + getSpeed());
+        System.out.println("Colour: " + getColour());
+        System.out.println("Wheels: " + getWheels());
+        System.out.println("License Plate: " + getLicensePlate());
+        System.out.println("No. of Doors: " + getNoOfDoors());
+    }
+}
+
+public class VehicleSystem {
+
+    public static void main(String[] args) {
+
+        Car myCar = new Car();
+        myCar.setSpeed(120);
+        myCar.setColour("Red");
+        myCar.setWheels(4);
+        myCar.setLicensePlate("ABC123");
+        myCar.setNoOfDoors(4);
+
+        myCar.display();
+    }
+}
